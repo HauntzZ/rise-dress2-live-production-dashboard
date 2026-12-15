@@ -1,0 +1,35 @@
+fc5)}
+.kpi{background:#e2eff9;border:1px solid #d3e5f3}
+.kpi:nth-child(1){box-shadow:inset 0 3px 0 #73a9d4}
+.kpi:nth-child(2){box-shadow:inset 0 3px 0 #55b5ad}
+.kpi:nth-child(3){box-shadow:inset 0 3px 0 #e0b35f}
+.kpi:nth-child(4){box-shadow:inset 0 3px 0 #9b8bd8}
+.kpi.primary{background:#d7eafa;color:#385d7c}
+.kpi.primary .label,.kpi.primary small{color:#6485a2}
+.kpi strong{color:#385d7c}
+.tag{background:#e2eff9;color:#4d83ad}
+.line-card{border-color:#d6e6f2;box-shadow:0 2px 8px rgba(74,120,157,.045)}
+.line-card:nth-child(4n+1){border-top:3px solid #83b8e0}
+.line-card:nth-child(4n+2){border-top:3px solid #72bdb4}
+.line-card:nth-child(4n+3){border-top:3px solid #d8b36e}
+.line-card:nth-child(4n){border-top:3px solid #a99bdc}
+.line-name{color:#456783}
+.fill{background:#78a9d2}
+.line-card:nth-child(4n+2) .fill{background:#68b5aa}
+.line-card:nth-child(4n+3) .fill{background:#d5ad62}
+.line-card:nth-child(4n) .fill{background:#9a8bd1}
+.panel{background:#e4f0f9;border:1px solid #d5e5f1}
+.hour-fill{background:#a9cbe5}
+.hour-fill.actual{background:#568fc2}
+.btn{background:#5d98c6}
+.btn.secondary{background:#e2eff9;color:#4d83ad;border:1px solid #cfe1ef}
+.pill.good{background:#dcefe8;color:#208268}
+.pill.warn{background:#fff0d9;color:#a87327}
+.pill.bad{background:#fbe5e7;color:#b85a65}
+.alert .pill{font-weight:700}
+th{background:#e4f0f9}
+.login{border-color:#d5e5f1}
+/* RISE TV dashboard refinement — production intelligence visuals */
+.pulse-panel{display:grid;grid-template-columns:1.1fr 205px 1.45fr 1fr;align-items:center;gap:22px;margin:22px 0 28px;padding:20px 24px;border:1px solid #d5e5f1;border-radius:16px;background:linear-gradient(115deg,#f9fcff,#eaf4fb 58%,#f4f8fc);box-shadow:0 7px 22px rgba(74,120,157,.055)}
+.pulse-intro .eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:850;color:#78a0bf}.pulse-intro h2{font-size:23px;margin:8px 0 5px;color:#385d7c}.pulse-intro p{font-size:12px;color:#7893a9;margin:0;line-height:1.5}.pulse-gauge{width:100%;max-width:195px;display:block;margin:auto}.gauge-value{font-size:34px;font-weight:850;letter-spacing:-1.5px;fill:#385d7c}.gauge-caption{font-size:8px;font-weight:850;letter-spacing:1px;fill:#7893a9}.gauge-foot{font-size:10px;font-weight:750;fill:#547895}
+.pulse-insights{display:grid;gap:13px}.pulse-insight{display:flex;align-items:center;gap:12px}.insight-icon{width:31px;height:31px;display:grid;place-items:center;bo

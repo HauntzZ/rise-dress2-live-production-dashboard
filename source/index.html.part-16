@@ -1,0 +1,16 @@
+PLAN & CUMULATIVE ACTUAL</span></div><div class="table-wrap"><table><thead><tr><th>LINE</th><th>SHOW ON TV</th><th>BUYER</th><th>STYLE</th><th>DAILY PLAN</th><th>WORKING MIN</th><th>START TIME</th><th>NIGHT SHIFT</th><th>CUMULATIVE ACTUAL (PCS)</th><th>DAY ACTUAL</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="savebar"><span class="status" id="saveStatus">Prepare tomorrow’s plan or update the latest cumulative actual, then save.</span><button class="btn" id="saveAll">SAVE ALL LINES</button></div></main>';
+ document.getElementById('logout').onclick=async()=>{await db.auth.signOut();session=null;loginView()};
+ document.getElementById('prodDate').onchange=e=>{chosenDate=e.target.value;loadData().then(inputView)};
+ document.querySelectorAll('[data-copy-style]').forEach(cb=>cb.onchange=()=>{if(cb.checked)cb.closest('td').querySelector('[data-k="style_code"]').value=cb.dataset.prevStyle||''});
+ document.getElementById('saveAll').onclick=saveAll;
+ document.querySelectorAll('tr[data-line]').forEach(tr=>{const st=tr.querySelector('[data-k="start_time"]'),ns=tr.querySelector('[data-k="night_shift"]');st.onchange=()=>{const h=Number((st.value||'08:00').slice(0,2));ns.checked=h>=18||h<5}});
+ document.querySelectorAll('[data-k="show_on_tv"]').forEach(cb=>cb.onchange=async()=>{const tr=cb.closest('tr'),id=tr.dataset.line,previous=!cb.checked,status=document.getElementById('saveStatus');cb.disabled=true;const {error}=await db.from('production_lines').update({show_on_tv:cb.checked,updated_at:new Date().toISOString()}).eq('id',id);cb.disabled=false;if(error){cb.checked=previous;console.error(error);status.textContent='TV visibility update failed: '+error.message;return}const line=lines.find(x=>x.id===id);if(line)line.show_on_tv=cb.checked;status.textContent=(cb.checked?'Line will appear on TV. ':'Line hidden from TV. ')+(line?.line_code||'Line')+' · saved.'});
+}
+
+async function saveAll(){
+ const btn=document.getElementById('saveAll'),status=document.getElementById('saveStatus');
+ btn.disabled=true;status.textContent='Saving production data...';
+ try{
+  const currentMap=entryMap();
+  const rows=[...document.querySelectorAll('tr[data-line]')].map(tr=>{
+   const id=tr.dataset.line,old=currentMap[id]||{},val=k=>{const el=tr.querySelector('[data-k="'+k+'"]');if(!el)throw new Error('Missing field '+k+' on '+(tr.querySelector('.line-label')?.textContent||id));r

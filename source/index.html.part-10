@@ -1,0 +1,13 @@
+oduction_date',{ascending:false}).limit(1000)]);if(current.error)throw current.error;if(previous.error)throw previous.error;entries=current.data||[];previousEntries=previous.data||[];return true}catch(e){console.error(e);return false}}
+function entryMap(){return Object.fromEntries(entries.map(x=>[x.production_line_id,x]))}
+function actual(e){return e?.cumulative_actual!=null?Number(e.cumulative_actual):Object.values(e?.hourly_actual||{}).reduce((s,v)=>s+Number(v||0),0)}
+function getHourCount(e){return Math.max(1,Math.ceil(Number(e?.working_minutes||0)/60))}
+function renderTV(){document.body.className="tv";
+const tvLines=lines.filter(l=>l.show_on_tv!==false),ids=new Set(tvLines.map(l=>l.id)),tvEntries=entries.filter(e=>ids.has(e.production_line_id)),map=Object.fromEntries(tvEntries.map(e=>[e.production_line_id,e]));
+const totalPlan=tvEntries.reduce((s,e)=>s+Number(e.target_quantity||0),0),totalActual=tvEntries.reduce((s,e)=>s+actual(e),0),achievement=pct(totalActual,totalPlan),gap=totalPlan-totalActual;
+const now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+const stats=tvLines.map((l,i)=>{const e=map[l.id]||{},a=actual(e),t=Number(e.target_quantity||0),night=!!e.night_shift,work=Number(e.working_minutes||0),st=(e.start_time||'08:00').slice(0,5).split(':').map(Number),startMin=(st[0]||0)*60+(st[1]||0),elapsed=nowMin-startMin,bucket=Math.max(1,Math.min(12,Math.floor(Math.max(0,elapsed)/60)+1)),hourlyPlan=work>0?t/(work/60):0,hourlyActual=Number((e.hourly_actual||{})[bucket]||0),variance=night?a-t:((elapsed>=0&&elapsed<work)?hourlyActual-hourlyPlan:0);return {e,a,t,p:pct(a,t),code:l.line_code||lineFallback[i]||'LINE',night,work,hourlyPlan,hourlyActual,bucket,variance}});
+const varianceHour=totalActual-totalPlan;
+const planned=stats.filter(x=>x.t>0),ranked=[...planned].sort((a,b)=>a.p-b.p),leader=[...planned].sort((a,b)=>b.p-a.p)[0],onTrack=planned.filter(x=>x.p>=90).length,atRisk=planned.filter(x=>x.p<70).length;
+const color=achievement>=90?'#239875':achievement>=70?'#c58c3e':'#c96e76',circ=2*Math.PI*78,arc=circ*.75,progress=Math.max(0,Math.min(100,achievement))/100;
+const trendPlan=[0],trendActual=[0];let pRun=stats.filter(x=>x.night).reduce((v,x)=>v+x.t,0),aRun=stats.filter(x=>x.night).reduce((v,x)=>v+x.a,0);trendPlan[0]=pRun;trendActual[0]=aRun;for(let h=1;h<=12;h++){for(const x of stats.filter(x=>!x.night)){pRun+=x.hourlyPlan;aRun+=Number((x.e.hourl

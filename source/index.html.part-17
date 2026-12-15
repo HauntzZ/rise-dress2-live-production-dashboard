@@ -1,0 +1,19 @@
+eturn el.value};
+   const cumulative=Math.max(0,Math.floor(Number(val('cumulative_actual')||0))),night=!!tr.querySelector('[data-k="night_shift"]')?.checked;
+   let hourly={...(old.hourly_actual||{})};const hourlyTotal=Object.values(hourly).reduce((sum,v)=>sum+Number(v||0),0);
+   let opening=Number(old.morning_opening_actual||0),baselineSet=!!old.morning_baseline_set;
+   if(night){hourly={};opening=0;baselineSet=false}
+   else if(!baselineSet){if(Number(old.cumulative_actual||0)>0||Object.keys(hourly).length){opening=0;baselineSet=true}else{opening=cumulative;baselineSet=true}}
+   const delta=cumulative-opening-hourlyTotal;
+   if(!night&&delta>0){const start=(val('start_time')||'08:00').split(':').map(Number),now=new Date(),nowMinutes=now.getHours()*60+now.getMinutes(),startMinutes=(start[0]||0)*60+(start[1]||0),bucket=Math.max(1,Math.min(12,Math.floor(Math.max(0,nowMinutes-startMinutes)/60)+1));hourly[bucket]=Number(hourly[bucket]||0)+delta}
+   else if(!night&&delta<0){let remove=-delta;Object.keys(hourly).sort((a,b)=>Number(b)-Number(a)).forEach(k=>{if(remove<=0)return;const existing=Number(hourly[k]||0),take=Math.min(existing,remove);hourly[k]=existing-take;remove-=take})}
+   return {production_line_id:id,production_date:chosenDate,buyer:val('buyer').trim()||null,style_code:val('style_code').trim()||null,target_quantity:Number(val('target_quantity')||0),working_minutes:Number(val('working_minutes')||0),start_time:val('start_time')||'08:00',night_shift:night,cumulative_actual:cumulative,hourly_actual:hourly,morning_opening_actual:opening,morning_baseline_set:baselineSet,updated_by:session.user.id,updated_at:new Date().toISOString()};
+  });
+  const {error}=await db.from('dress2_live_entries').upsert(rows,{onConflict:'production_line_id,production_date'});
+  if(error)throw error;
+  status.textContent='Saved successfully · TV display remains unchanged and will refresh automatically.';
+  const loaded=await loadData();if(loaded)inputView();else status.textContent='Saved successfully, but refresh failed. Reload the page to confirm the latest data.';
+ }catch(e){console.error('Save All failed:',e);status.textContent='Save failed: '+(e?.message||String(e));}
+ finally{btn.disabled=false;}
+}
+async function init(){const params=new URLSearchParams(location.search);const tv=params.get('mode')==='tv';if(tv){await loadData();renderTV();subscribe();return}chosenDate=tomor

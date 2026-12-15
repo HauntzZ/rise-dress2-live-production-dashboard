@@ -1,0 +1,19 @@
+5;margin-top:3px;white-space:nowrap}.trend-metrics i{font-size:8px;font-style:normal;color:#8aa0b2;font-weight:600}.trend-chart{width:100%;height:142px;display:block;margin-top:3px;overflow:visible}.trend-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:8px;color:#7893a9;margin-top:-1px}.trend-legend i{display:inline-block;width:15px;height:3px;margin-right:4px;vertical-align:middle;border-radius:4px}.plan-key{background:#9ab7cf}.actual-key{background:#268fc5}.trend-current{margin-left:auto;color:#315775;font-size:9px}.trend-path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6}.trend-path.actual{stroke:#268fc5}.trend-path.plan{stroke:#9ab7cf;stroke-dasharray:5 4}.trend-point{fill:#268fc5;stroke:#fff;stroke-width:2}.trend-point-halo{fill:#268fc5;fill-opacity:.15}@media(max-width:1200px){.pulse-panel{grid-template-columns:1fr 180px 1.3fr}.trend-panel{grid-column:1/-1;border-left:0;border-top:1px solid #d4e4ef;padding:12px 0 0}}@media(max-width:760px){.pulse-panel{grid-template-columns:1fr 150px}.trend-panel{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.line-card,.line-card:after{animation:none!important}.line-card .fill{transition:none!important}}</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="./config.js"></script>
+<script>
+const CONFIG=window.RISE_CONFIG||{};
+const SUPABASE_URL=CONFIG.supabaseUrl||'';
+const SUPABASE_KEY=CONFIG.supabaseKey||'';
+const LOGIN_EMAILS=CONFIG.loginEmails||{};
+const db=(SUPABASE_URL&&SUPABASE_KEY)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const lineFallback=['Line 1','Line 2','Line 3A','Line 3B','Line 4A','Line 4B','Line 5','Line 8A','Line 8B','Line 9A','Line 9B','Line 11A','Line 11B','Line 12A','Line 12B','Line 13A','Line 13B'];
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const pct=(a,b)=>b>0?Math.round(a/b*100):0;
+let lines=[],entries=[],previousEntries=[],session=null,role=null,chosenDate=today(),channel=null;
+const app=document.getElementById('app');
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&am

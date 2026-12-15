@@ -29,8 +29,6 @@ Sewing production teams need a timely view of line performance against the daily
 
 ## Production Monitoring Logic
 
-The core variance calculation is:
-
 **Variance = Total Actual Output − Total Planned Output**
 
 The dashboard uses the total for the selected production date. Night-shift and morning-shift output are included in the same daily total; they are not presented as separate variance KPIs.
@@ -41,39 +39,37 @@ For cumulative reporting, the user enters the latest cumulative actual output. T
 
 - HTML, CSS, and vanilla JavaScript
 - Supabase JavaScript client
-- Supabase Auth
-- Supabase Database
+- Supabase Auth and Database
 - Vercel (deployment platform)
 
 ## Repository Structure
 
-~~~
-.
-├── README.md
-├── index.html
-├── config.example.js
-├── .gitignore
-└── docs/
-    ├── project-overview.md
-    ├── system-architecture.md
-    └── production-logic.md
-~~~
+- `source/` — sanitized application source, stored in ordered parts to accommodate source transfer limits.
+- `scripts/assemble-source.py` — rebuilds the complete `index.html`.
+- `config.example.js` — example runtime configuration.
+- `docs/` — project, architecture, and production-logic documentation.
+
+## Rebuild the application source
+
+After cloning the repository, run:
+
+    python3 scripts/assemble-source.py
+
+This creates `index.html` from the ordered source parts.
 
 ## Run Locally
 
-1. Create a Supabase project and configure the required database tables, policies, and authentication users for your own environment.
-2. Copy config.example.js to config.js.
-3. Replace the placeholders in config.js with your Supabase project URL, publishable/anon key, and username-to-email mapping.
-4. Serve the repository with a local static web server.
-5. Open the local URL. Add ?mode=tv to view the TV display mode.
-
-Example command:
+1. Rebuild `index.html` using the command above.
+2. Create your own Supabase project and configure the required tables, policies, and authentication users.
+3. Copy `config.example.js` to `config.js`.
+4. Replace the placeholders in `config.js` with your Supabase project URL, publishable/anon key, and username-to-email mapping.
+5. Serve the repository with a local static web server:
 
     python3 -m http.server 8080
 
-Then open http://localhost:8080.
+6. Open `http://localhost:8080`. Add `?mode=tv` to view the TV display mode.
 
-**Important:** config.js is excluded by .gitignore. Never place a Supabase service-role key, database password, or other privileged secret in browser-side code. Browser applications should use only a publishable/anon key and rely on correctly configured Row Level Security (RLS) policies.
+**Important:** `config.js` is excluded by `.gitignore`. Never place a Supabase service-role key, database password, or other privileged secret in browser-side code. Browser applications should use only a publishable/anon key and rely on correctly configured Row Level Security (RLS) policies.
 
 ## My Contribution
 
